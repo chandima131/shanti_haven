@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import BookingForm from './components/BookingForm';
 import OfferPopup from './components/OfferPopup';
+import ClinicGallery from './components/ClinicGallery';
 
 const services = [
   { slug: 'pressotherapy', href: '/pressotherapy', eyebrow: 'Body & recovery', title: 'Pressotherapy', text: 'Pressotherapy is a comfortable, non-invasive treatment that uses inflatable garments and controlled, rhythmic air compression to create a gentle, wave-like massage across targeted areas of the body.', more: '', outcomeLabel: 'People often choose it for', outcomes: ['Tired or heavy-feeling legs', 'Post-exercise recovery', 'Relaxation and general wellbeing', 'A feeling of lightness after sitting or standing'], closing: 'Simply lie back and relax while the compression programme runs.', detail: 'Non-invasive · Relaxing · No downtime' },
@@ -34,16 +35,22 @@ export default function Home() {
         <a className="nav-cta" href="#booking">Book consultation</a>
       </header>
 
-      <section className="hero" id="home">
+      <section className="hero hero--photo" id="home">
+        <Image
+          className="hero-main-photo"
+          src="/clinic-main.png"
+          alt="Shanti Haven Wellness Clinic reception with comfortable seating, plants and warm lighting"
+          width={1774}
+          height={887}
+          sizes="100vw"
+          preload
+        />
         <div className="hero-copy">
           <p className="eyebrow"><span /> Manchester city centre · Open daily</p>
           <h1>Find your calm.<br/><em>Restore your balance.</em></h1>
           <p className="hero-lead">A welcoming wellness space supporting better sleep, stress management and physical wellbeing through personalised consultations and treatments.</p>
           <div className="hero-actions"><a className="button primary" href="#booking">Book your appointment</a><a className="text-link" href="#services">Explore treatments <span>↗</span></a></div>
           <div className="hero-trust"><span>7 days a week</span><span>10:00—18:00</span><span>In-clinic</span></div>
-        </div>
-        <div className="hero-visual">
-          <div className="hero-image-wrap"><Image src="/clinic-room.jpeg" alt="A calm private consultation room at Shanti Haven" fill sizes="(max-width: 900px) 100vw, 48vw" priority /></div>
         </div>
       </section>
 
@@ -97,7 +104,7 @@ export default function Home() {
 
       <section className="clinic-section" id="clinic">
         <div className="clinic-copy"><p className="section-kicker">A haven in Manchester</p><h2>Quiet rooms.<br/><em>Warm welcomes.</em></h2><p>Our calm, private rooms are thoughtfully arranged so you can settle in and feel at ease from the moment you arrive.</p><div className="detail-list"><div><small>Find us</small><strong>Unit 110, Gainsborough House<br/>109 Portland Street<br/>Manchester<br/>M1 6DN</strong><a className="clinic-instagram" href="https://www.instagram.com/shanti_haven?igsi=OWdva3BxeHZjc2h6&utm_source=qr" target="_blank" rel="noreferrer">Follow on Instagram <span>@shanti_haven ↗</span></a></div><div><small>Opening hours</small><strong>Monday—Sunday<br/>10:00—18:00</strong></div></div></div>
-        <div className="gallery" aria-label="Shanti Haven clinic gallery"><div className="photo photo-main"><Image src="/clinic-wide.jpeg" alt="Shanti Haven consultation space" fill sizes="(max-width: 800px) 100vw, 50vw" /></div><div className="photo"><Image src="/calm-room.jpeg" alt="Private calm treatment room" fill sizes="(max-width: 800px) 100vw, 50vw" /></div></div>
+        <ClinicGallery />
         <div className="map-block">
           <div className="map-details"><p className="section-kicker">Plan your visit</p><h3>Find your way<br/>to Shanti Haven.</h3><a href="https://www.google.com/maps/search/?api=1&query=Unit%20110%2C%20Gainsborough%20House%2C%20109%20Portland%20Street%2C%20Manchester%2C%20M1%206DN" target="_blank" rel="noreferrer">Open in Google Maps <span>↗</span></a></div>
           <div className="map-frame"><iframe src="https://www.google.com/maps?q=Unit%20110%2C%20Gainsborough%20House%2C%20109%20Portland%20Street%2C%20Manchester%2C%20M1%206DN&z=16&output=embed" title="Map showing Shanti Haven Wellness Clinic at Unit 110, Gainsborough House, 109 Portland Street, Manchester, M1 6DN" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
@@ -105,7 +112,25 @@ export default function Home() {
       </section>
 
       <section className="booking-section" id="booking">
-        <div className="booking-intro"><p className="section-kicker light">Begin with a conversation</p><h2>Make time for you.<br/><em>Book your appointment.</em></h2><p>After your booking is confirmed, we’ll email your appointment details.</p><div className="booking-points"><span><b>01</b> Choose your time</span><span><b>02</b> Tell us what you need</span><span><b>03</b> Meet us at the clinic</span></div></div>
+        <div className="booking-intro">
+          <p className="section-kicker light">Begin with a conversation</p>
+          <h2>Make time for you.<br/><em>Book your appointment.</em></h2>
+          <p>After your booking is confirmed, we’ll email your appointment details.</p>
+          <div className="booking-points">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              Choose your time
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5a9.5 9.5 0 0 1 19 0Z" /><path d="M7 9h9M7 13h6" /></svg>
+              Tell us what you need
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M10 21v-5h4v5M12 6v6M9 9h6" /></svg>
+              Meet us at the clinic
+            </span>
+          </div>
+        </div>
         <BookingForm />
       </section>
       <a className="whatsapp-float" href="https://wa.me/447940503546?text=Hello%20Shanti%20Haven%2C%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noreferrer" aria-label="Chat with Shanti Haven on WhatsApp">

@@ -1,0 +1,27 @@
+.card{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:10px;background:transparent;color:#193d32;text-align:left;font:inherit;cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:3px solid #355749;outline-offset:5px}
+.inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.65,.3,1)}
+.card[data-flipped=true] .inner{transform:rotateY(180deg)}
+.front,.back{grid-area:1/1;display:flex;flex-direction:column;overflow:hidden;border:1px solid #d5ddcf;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{position:relative;background:#193d32;box-shadow:0 5px 18px #193d3208}
+.photo{position:absolute;inset:0;display:block;background:#193d32}
+.photo img{object-fit:contain;object-position:center}
+.icon{position:absolute;bottom:18px;left:16px;z-index:2;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff70;border-radius:50%;background:#193d32b3;color:#fff;box-shadow:0 2px 8px #193d3210}
+.icon svg{width:24px;height:24px}
+.frontCopy{position:relative;display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:20px 16px 12px;color:#fff;background:linear-gradient(180deg,rgba(8,30,22,.85),rgba(8,30,22,.2) 30%,transparent 55%,rgba(8,30,22,.65));text-shadow:0 1px 8px #0005}
+.frontCopy .prompt{align-self:flex-end;margin-top:auto;min-height:48px}
+.card .title{display:block;font:400 clamp(19px,1.6vw,23px)/1.2 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.prompt{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 11px/1.5 Arial,sans-serif;white-space:nowrap}
+.prompt>span{font-size:22px;font-weight:400}
+.back{transform:rotateY(180deg);padding:16px;background:#193d32;color:#f6f3eb;justify-content:center}
+.back .title{margin-bottom:12px}
+.description{display:block;max-width:510px;font-size:14px;line-height:1.6;color:#e0e8dd}
+.audience{display:block;margin-top:12px;font:400 12px/1.6 Arial,sans-serif;color:#c5d4c4}
+.back .prompt{margin-top:16px;padding-top:10px;border-top:1px solid #ffffff30;color:#f6f3eb}
+.card:nth-child(2) .back{background:#d7e1d5;color:#193d32}
+.card:nth-child(3) .back{background:#eae0ca;color:#193d32}
+.card:nth-child(4) .back{background:#fffef9;color:#193d32}
+.card:nth-child(n+2) .description,.card:nth-child(n+2) .audience,.card:nth-child(n+2) .back .prompt{color:#355749;border-color:#193d3230}
+@media(hover:hover){.card:hover .front{border-color:#7e9584;box-shadow:0 10px 26px #193d3214}}
+@media(max-width:520px){.frontCopy{gap:12px;padding:24px 20px}.back{padding:20px}.card .title{font-size:23px}.icon{width:44px;height:44px;bottom:26px;left:20px}.icon svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}

@@ -87,7 +87,7 @@
 .lymphaticCopy>p:not(.sectionLabel){font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 14px}
 .lymphaticCopy .lymphaticNote{padding:15px 18px;border-left:2px solid var(--gold);background:#e7ebdf;font-size:13px!important;margin-top:20px!important}
 .lymphaticSource{display:inline-block;font-size:12px;line-height:1.6;color:var(--deep)}
-@media(max-width:820px){.lymphaticGrid{grid-template-columns:1fr;gap:26px}.lymphaticSection{padding:36px 0}.lymphaticFigure{max-width:420px;width:100%;margin:0 auto}.lymphaticCopy h2 br{display:none}}
+@media(max-width:820px){.lymphaticGrid{grid-template-columns:1fr;gap:26px}.lymphaticSection{padding:36px 0}.lymphaticFigure{max-width:620px;width:100%;margin:0 auto}.lymphaticCopy h2 br{display:none}}
 .lymphaticPanel{display:grid;grid-template-columns:90px .72fr 1.15fr 1fr;gap:30px;align-items:center;margin-top:48px;padding:32px 36px;border:1px solid rgba(54,100,91,.18);background:linear-gradient(105deg,#e6eee9,#f4f1e8)}
 .lymphaticPanel h3{margin:0;color:var(--deep);font-size:clamp(25px,2.5vw,36px);line-height:1.08;letter-spacing:-.025em}
 .lymphaticPanel>p{margin:0;color:#526963;font-size:13px;line-height:1.65}
@@ -105,6 +105,8 @@
 .processCopy>p:last-child{max-width:575px;margin:25px 0 0;color:#d7e2de;font-size:16px;line-height:1.72}
 .processImage{position:relative;min-height:325px;margin:0;overflow:hidden;border-radius:80px 2px 2px 2px;background:#ecf0ed}
 .processImage img{object-fit:cover}
+.processImage.processTreatmentImage{height:auto;min-height:0;aspect-ratio:1}
+.processTreatmentImage img{object-fit:contain}
 .stageSequence{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-block:1px solid rgba(255,255,255,.18)}
 .stage{position:relative;min-height:180px;padding:26px 26px 28px;border-right:1px solid rgba(255,255,255,.16)}
 .stage:last-child{border-right:0}
@@ -158,12 +160,10 @@
 
 .results{padding:78px 0 70px;background:var(--white);scroll-margin-top:60px}
 .resultsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.resultCard{margin:0;padding:8px 8px 0;background:#fff;box-shadow:0 13px 34px rgba(25,61,57,.08)}
+.resultCard{margin:0;padding:8px;background:#fff;box-shadow:0 13px 34px rgba(25,61,57,.08)}
 .resultCard>div{position:relative;aspect-ratio:1.22/1;overflow:hidden;background:#ece8df}
 .resultCard img{object-fit:cover;object-position:top center;transition:transform .55s ease}
 .resultCard:hover img{transform:scale(1.018)}
-.resultCard figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 5px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.resultCard figcaption small{color:#7a8783;font:inherit}
 .resultsDisclaimer{display:grid;grid-template-columns:150px 1fr;gap:30px;margin-top:20px;padding:20px 24px;border-left:3px solid var(--gold);background:#f2efe6}
 .resultsDisclaimer strong{color:var(--deep);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
 .resultsDisclaimer p{margin:0;color:#5d6e69;font-size:12px;line-height:1.65}
@@ -485,23 +485,26 @@
 .basicsGrid,.processIntro,.faqGrid{gap:28px}
 .basicsGrid{grid-template-columns:1fr 1fr}
 .basicsImage{min-height:360px;border-radius:6px}
-.processIntro{grid-template-columns:1fr .9fr;align-items:start}
-.processMedia{display:grid;gap:16px;min-width:0}
+.processIntro{grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,56px);align-items:stretch}
+.processMedia{position:relative;min-width:0;align-self:stretch}
+.processMedia .processTreatmentImage{position:absolute;inset:0;height:100%;min-height:0;aspect-ratio:auto;background:transparent}
 .processImage{height:220px;min-height:0;border-radius:6px}
-.processMedia .treatmentVideo{width:100%;margin:0;border-radius:6px}
+.process .treatmentVideo{width:min(100%,1000px);margin:32px auto 0;border:1px solid rgba(255,255,255,.16);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.processCopy .comfortNote{padding:12px 16px;border-left:2px solid var(--gold);background:rgba(255,255,255,.05)}
 .process h2{margin-bottom:16px}
 .processCopy>p,.processCopy>p:last-child{margin:0 0 14px;font-size:15px;line-height:1.7}
 .processCopy>p:last-child{margin-bottom:0}
 .editorialCopy>p:not(.sectionLabel){margin-top:16px}
 .highlights{margin-top:20px}
-.lymphaticGrid{gap:28px;align-items:start}
-.lymphaticFigure{padding:16px}
-.lymphaticFigure img{width:auto;max-width:100%;max-height:460px}
+.lymphaticGrid{grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+.lymphaticFigure{padding:12px}
+.lymphaticFigure img{width:100%;max-width:100%;height:auto;max-height:none}
 .lymphaticCopy h3{margin-top:16px}
 .lymphaticCopy>p:last-child{margin-bottom:0}
 .benefits .sectionHeading{gap:28px}
 .benefits .sectionHeading>p{font-size:15px;line-height:1.7}
 .benefitGrid,.resultsGrid{margin-top:24px;gap:16px}
+.benefitGrid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1200px;margin-inline:auto}
 .benefitCard,.benefitCard:nth-child(2),.benefitCard:nth-child(3){min-height:0;padding:22px;gap:16px}
 .page .benefitCard h3{font-size:28px;margin-bottom:10px}
 .benefitCard p{margin-bottom:12px;font-size:15px;line-height:1.65}
@@ -540,28 +543,30 @@
 .clinicFooterBase{margin-top:24px;padding-top:16px}
 
 @media(max-width:820px){
+  .benefitGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
   .basics,.process,.lymphaticSection,.benefits,.experience,.results,.faqSection,.pricing{padding-block:28px}
   .basicsGrid,.processIntro,.faqGrid,.lymphaticGrid{gap:24px}
   .basicsGrid,.processIntro{grid-template-columns:1fr}
+  .processMedia .processTreatmentImage{position:relative;inset:auto;width:100%;max-width:420px;aspect-ratio:1;height:auto;margin-inline:auto}
   .benefits .sectionHeading{gap:16px}
   .experienceImage{height:360px;max-height:360px;min-height:0}
   .experiencePanel{padding:24px;margin:0}
   .basicsImage{min-height:340px}
-  .lymphaticFigure img{max-height:380px}
+  .lymphaticGrid{grid-template-columns:1fr}
+  .lymphaticFigure img{max-height:none}
   .safetyPanel{padding:24px;gap:20px}
   .hero{padding-bottom:260px}
   .heroImage{height:280px!important}
   .heroContent{padding-block:28px 20px}
   .hero h1{font-size:clamp(46px,8vw,62px)}
   .heroActions{flex-wrap:wrap}
-  .processMedia{grid-template-columns:1fr 1fr;align-items:center}
   .processImage{height:auto;aspect-ratio:16/9;min-height:0}
   .finalCta{padding-block:32px}
 }
 
 @media(max-width:520px){
+  .benefitGrid{grid-template-columns:1fr;max-width:300px}
   .basicsImage{min-height:280px}
-  .processMedia{grid-template-columns:1fr}
   .processImage{height:200px;aspect-ratio:auto}
   .experienceImage{height:300px;max-height:300px}
   .experiencePanel{padding:24px 20px}

@@ -7,6 +7,7 @@ import { PressotherapyMotion } from './PressotherapyMotion';
 import { PressotherapySubnav } from './PressotherapySubnav';
 import styles from './PressotherapyPage.module.css';
 import { PressotherapyHeader } from './PressotherapyChrome';
+import { BenefitFlipCard } from './BenefitFlipCard';
 
 export const metadata: Metadata = {
   title: 'Pressotherapy in Manchester | Shanti Haven Wellness Clinic',
@@ -53,18 +54,11 @@ const faqs = [
   ['How long does treatment take?', 'Each appointment includes individual suitability screening and a personalised 45-minute pressotherapy treatment.'],
   ['How often can I have pressotherapy?', 'Frequency is agreed individually according to your goals, comfort, suitability and response.'],
   ['Can I have it after exercise?', 'Suitable clients may choose pressotherapy as a calming addition to their normal post-exercise wellness routine.'],
-  ['Is pressotherapy a weight-loss treatment?', 'No. Pressotherapy is offered as a wellbeing treatment rather than a weight-loss treatment. Individual experiences and results are vary.'],
+  ['Is pressotherapy a weight-loss treatment?', 'No. Pressotherapy is offered as a wellbeing treatment rather than a weight-loss treatment. Individual experiences and results vary.'],
   ['Is it the same as manual lymphatic drainage?', 'No. Pressotherapy uses programmed air compression, while manual lymphatic drainage is a specialist hands-on technique. One should not be presented as a replacement for the other.'],
 ] as const;
 
 
-
-function BenefitIcon({ type }: { type: string }) {
-  if (type === 'movement') return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 22c5-1 8-5 9-12m-4 5 4-5 4 4M12 26c5 0 9-2 13-7"/></svg>;
-  if (type === 'flow') return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c4 5 7 8 7 13a7 7 0 0 1-14 0c0-5 3-8 7-13Z"/><path d="M12 19c1 2 2 3 5 3"/></svg>;
-  if (type === 'calm') return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 25c7-4 10-9 9-16-6 0-10 3-11 9-1-4-3-6-7-7-1 7 3 12 9 14Z"/><path d="M16 25V14"/></svg>;
-  return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5v10l-3 10h6l1-8 1 8h6l-3-10V5"/><path d="M12 13h8"/></svg>;
-}
 
 function HighlightIcon({ type }: { type: 'rhythm' | 'comfort' | 'relaxation' }) {
   if (type === 'comfort') return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18M7 16h18M7 23h18"/><circle cx="12" cy="9" r="2.5"/><circle cx="21" cy="16" r="2.5"/><circle cx="15" cy="23" r="2.5"/></svg>;
@@ -124,9 +118,11 @@ export default function PressotherapyPage() {
 
 <p>At Shanti Haven, we use the Zemits Sisley 2.0, a 24-channel dynamic air compression system with four pressure levels and six manufacturer programmes. Your treatment area, pressure, rhythm and session duration are selected for your comfort while you relax in a reclined position.</p>
 
-<p>Your comfort comes first. Pressure can be adjusted at any time, and the treatment should always feel comfortable—never painful.</p></div>
+<p className={styles.comfortNote}>Your comfort comes first. Pressure can be adjusted at any time, and the treatment should always feel comfortable—never painful.</p>
+        </div>
         <div className={styles.processMedia}>
-          <figure className={`${styles.processImage} ${styles.reveal}`} data-reveal><Image src="/pressotherapy-system.jpg" alt="The Zemits Sisley 2.0 pressotherapy system being adjusted" fill sizes="(max-width: 820px) 100vw, 44vw" /></figure>
+          <figure className={`${styles.processImage} ${styles.processTreatmentImage} ${styles.reveal}`} data-reveal><Image src="/pressotherapy-holistic-treatment.jpg" alt="Promotional pressotherapy image showing a client resting in compression garments" fill sizes="(max-width: 820px) 100vw, 44vw" /></figure>
+        </div></div>
         <div className={styles.treatmentVideo}>
           <iframe
             src="https://www.youtube-nocookie.com/embed/Lr5M4NbtK2I"
@@ -139,15 +135,14 @@ export default function PressotherapyPage() {
             allowFullScreen
           />
         </div>
-        </div></div>
         <div className={`${styles.stageSequence} ${styles.reveal}`} data-reveal aria-label="Four stages of the pressotherapy sequence">{stages.map((stage, index) => <article className={styles.stage} key={stage.title}><div className={styles.stageSignal} aria-hidden="true">{[0,1,2,3].map((item) => <i className={item <= index ? styles.signalActive : ''} key={item}/>)}</div><h3>{stage.title}</h3><p>{stage.text}</p></article>)}</div>
       </div></section>
 
       <section className={styles.lymphaticSection} id="lymphatic-system" aria-labelledby="lymphatic-title">
         <div className={`${styles.shell} ${styles.lymphaticGrid}`}>
           <figure className={styles.lymphaticFigure}>
-            <a href="/lymphatic-system.png" target="_blank" rel="noreferrer" aria-label="Open the full lymphatic system illustration">
-              <Image src="/lymphatic-system.png" alt="Labelled human lymphatic system showing the tonsil, thymus gland, spleen, lymph nodes and lymphatic vessels" width={317} height={578} sizes="(max-width: 820px) 85vw, 317px" />
+            <a href="/lymphatic-system-website.jpg" target="_blank" rel="noreferrer" aria-label="Open the full lymphatic system illustration">
+              <Image src="/lymphatic-system-website.jpg" alt="Labelled human lymphatic system showing the tonsils, thymus, spleen, lymph nodes and lymphatic vessels" width={840} height={999} sizes="(max-width: 820px) 90vw, 50vw" />
             </a>
             <figcaption>Human lymphatic system</figcaption>
           </figure>
@@ -173,7 +168,7 @@ export default function PressotherapyPage() {
           </div>
           <p>Standing, sitting, training or simply a busy day. Make space for a calming treatment, shaped around your comfort.</p>
         </div>
-        <div className={styles.benefitGrid}>{benefits.map((benefit, index) => <article className={`${styles.benefitCard} ${styles.reveal}`} data-reveal style={{'--delay': `${index * 90}ms`} as CSSProperties} key={benefit.title}><div className={styles.benefitIcon}><BenefitIcon type={benefit.icon}/></div><div><span>{benefit.label}</span><h3>{benefit.title}</h3><p>{benefit.text}</p><small>{benefit.audience}</small></div></article>)}</div>
+        <div className={styles.benefitGrid}>{benefits.map((benefit, index) => <BenefitFlipCard key={benefit.title} benefit={{ ...benefit, image: ['/benefit-standing-professions.png', '/benefit-active-lifestyles.png', '/benefit-fluid-photo.png', '/benefit-unwind-photo.png'][index] }} />)}</div>
       </div></section>
 
       <section className={styles.experience} id="experience" aria-labelledby="experience-title"><div className={styles.shell}><div className={styles.experienceGrid}>
@@ -183,7 +178,7 @@ export default function PressotherapyPage() {
 
       <section className={styles.results} id="results" aria-labelledby="results-title"><div className={styles.shell}>
         <div className={`${styles.resultsHeading} ${styles.reveal}`} data-reveal><h2 id="results-title">RESULTS</h2></div>
-        <div className={styles.resultsGrid}>{['01','02','03'].map((item, index) => <figure className={`${styles.resultCard} ${styles.reveal}`} data-reveal style={{'--delay': `${index * 100}ms`} as CSSProperties} key={item}><div><Image src={`/pressotherapy-result-${item}.jpg`} alt={`Manufacturer-supplied pressotherapy example ${item}: before on the left and after on the right`} fill sizes="(max-width: 760px) 92vw, 31vw" /><div className={styles.comparisonTags}><span>Before</span><span>After</span></div></div><figcaption><span>Example {item}</span></figcaption></figure>)}</div>
+        <div className={styles.resultsGrid}>{['01','02','03'].map((item, index) => <figure className={`${styles.resultCard} ${styles.reveal}`} data-reveal style={{'--delay': `${index * 100}ms`} as CSSProperties} key={item}><div><Image src={`/pressotherapy-result-${item}.jpg`} alt={`Manufacturer-supplied pressotherapy example ${item}: before on the left and after on the right`} fill sizes="(max-width: 760px) 92vw, 31vw" /><div className={styles.comparisonTags}><span>Before</span><span>After</span></div></div></figure>)}</div>
         <div className={styles.resultsDisclaimer}><strong>Important context</strong><p><b>Individual experiences vary. Lighting, posture, clothing and normal fluid variation can influence appearance. Temporary measurement changes should not be confused with fat loss.</b></p></div>
         <aside className={`${styles.safetyPanel} ${styles.reveal}`} data-reveal id="safety" aria-labelledby="safety-title"><div><p className={`${styles.sectionLabel} ${styles.labelLight}`}>Safety & suitability</p><h2 id="safety-title">Your comfort and wellbeing<br/><em>come first.</em></h2></div><div><p>Pressotherapy is gentle, but it is not suitable for everyone. A brief suitability assessment helps us make sure your treatment is appropriate, comfortable and tailored to you.</p><p>Please share relevant health conditions, medication, implants, pregnancy or recent procedures before treatment.</p></div></aside>
       </div></section>

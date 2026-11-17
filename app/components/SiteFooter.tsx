@@ -11,8 +11,10 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
       <div className="footer-brand">
-        <Image src="/shanti-haven-logo.png" alt="Shanti Haven Wellness Clinic" width={130} height={130} />
-        <strong className="footer-company">Shanti Haven Ltd</strong>
+        <Link className="footer-logo" href="/" aria-label="Shanti Haven home">
+          <Image src="/shanti-haven-logo.png" alt="" width={82} height={82} />
+          <span><strong>Shanti Haven</strong><small>Wellness Clinic</small></span>
+        </Link>
         <p>Wellness · Balance · Harmony</p>
       </div>
       <div>
@@ -23,7 +25,8 @@ export default function SiteFooter() {
         <small>Contact us</small>
         <p>
           <Link className="footer-contact-link" href="/#booking"><b>Book an appointment</b></Link>
-          <a className="footer-contact-link" href="tel:+447940503546"><b>Call now:</b> 07940 503546</a>
+          <a className="footer-contact-link" href="tel:+441614574609"><b>Call now:</b> 0161 457 4609</a>
+          <a className="footer-contact-link" href="tel:+447940503546"><b>WhatsApp:</b> 07940 503546</a>
           <a className="footer-contact-link" href="mailto:info@shantihaven.co.uk"><b>Email us:</b> info@shantihaven.co.uk</a>
           <a className="footer-instagram" href="https://www.instagram.com/shanti_haven?igsi=OWdva3BxeHZjc2h6&utm_source=qr" target="_blank" rel="noreferrer"><b>Instagram:</b> @shanti_haven ↗</a>
         </p>
