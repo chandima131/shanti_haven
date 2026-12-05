@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { appointmentDate, appointmentSlots, BOOKING_NOTICE_MS, firstBookableDate, OPENING_HOURS_NOTE } from '../lib/opening-hours';
 
 type Status = { kind: 'idle' | 'loading' | 'success' | 'error'; message?: string };
@@ -20,6 +21,8 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [consent, setConsent] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   useEffect(() => {
     const updateClock = () => {
@@ -47,6 +50,7 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!consent || !termsAccepted || status.kind === 'loading') return;
     setStatus({ kind: 'loading', message: 'Reserving your consultation...' });
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
@@ -63,6 +67,8 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
       if (!response.ok) throw new Error(result.message || 'We could not complete your booking.');
       setStatus({ kind: 'success', message: result.message });
       form.reset();
+      setConsent(false);
+      setTermsAccepted(false);
     } catch (error) {
       setStatus({ kind: 'error', message: error instanceof Error ? error.message : 'Something went wrong. Please call us instead.' });
     }
@@ -80,8 +86,9 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
     <div className="field-row"><label>Preferred date<input name="appointmentDate" type="date" min={minimumDate} value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required /></label><label>Preferred time<select name="appointmentSlot" value={activeTime} onChange={(event) => setSelectedTime(event.target.value)} required disabled={!availableTimes.length}>{availableTimes.length ? availableTimes.map((time) => <option key={time} value={time}>{displayTime(time)}</option>) : <option value="">No times available</option>}</select></label></div>
     <p className="booking-time-note">{OPENING_HOURS_NOTE}</p>
     <label>Anything else you would like us to know? <span className="optional">Optional</span><textarea name="notes" rows={4} placeholder="Share any questions, accessibility needs or context that may help us support you." maxLength={1500}/></label>
-    <label className="consent"><input name="consent" value="yes" type="checkbox" required/><span>I agree that Shanti Haven may use these details to arrange and contact me about this appointment.</span></label>
-    <button className="submit-button" type="submit" disabled={status.kind === 'loading'}>{status.kind === 'loading' ? 'Reserving...' : 'Confirm consultation'}<span>&rarr;</span></button>
+    <label className="consent"><input name="consent" value="yes" type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)}/><span>I agree that Shanti Haven Wellness Clinic may use these details to arrange and contact me about this appointment.</span></label>
+    <label className="consent"><input name="termsAccepted" value="yes" type="checkbox" required checked={termsAccepted} onChange={(event) => setTermsAccepted(event.target.checked)}/><span>I agree to the <Link href="/terms-and-conditions">terms and conditions</Link> of Shanti Haven Wellness Clinic.</span></label>
+    <button className="submit-button" type="submit" disabled={!consent || !termsAccepted || status.kind === 'loading'}>{status.kind === 'loading' ? 'Reserving...' : 'Confirm consultation'}<span>&rarr;</span></button>
     {status.kind !== 'idle' && <p className={statusClass} role="status">{status.message}</p>}
     <p className="privacy-note">Your information is used only to manage your enquiry and appointment.</p>
   </form>;

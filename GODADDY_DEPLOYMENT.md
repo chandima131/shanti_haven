@@ -36,10 +36,14 @@ Do not upload or commit `.env` files. GoDaddy supplies `PORT` automatically.
 2. Open the preview URL and submit a test booking.
 3. Confirm the booking appears in the GoDaddy database.
 4. Confirm the customer receives a confirmation and `info@shantihaven.co.uk` receives the new-booking notification.
-   For a Pressotherapy booking, confirm the customer email includes `Shanti_Haven_Pressotherapy_Consent_Form.docx` and the note asking them to read it before their appointment. Sleep and stress consultation confirmations should have no attachment.
+   For a Pressotherapy booking, confirm the customer email links to `/consent-form` instead of attaching a document. Sleep and stress consultation confirmations do not include the consent link.
 5. Check **Runtime Logs** if either step fails.
 6. In **Settings**, connect `shantihaven.co.uk`, then select **Publish Now**.
 
 The bookings table is created automatically on the first valid booking. The same schema is also available in `db/mysql-schema.sql` for manual database setup.
 
-Keep `assets/forms/Shanti_Haven_Pressotherapy_Consent_Form.docx` in deployment uploads. This is the original consent form attached to Pressotherapy customer confirmation emails; replace that file to update the form for future emails.
+Share `https://shantihaven.co.uk/consent-form` after deployment. The online form is based on `assets/forms/Shanti_Haven_Pressotherapy_Consent_Form.docx`, which remains as the reference document and is no longer attached to emails. Form text and its version are maintained in `app/lib/consent.ts`; update the version when changing consent wording. The client must complete their consultation before signing. The practitioner declaration and treatment record are completed separately by the clinic.
+
+The consent form uses the existing `RESEND_API_KEY` and `FROM_EMAIL` settings. Before sharing the link, submit a test form on the preview deployment and confirm delivery to `admin@shantihaven.co.uk`. Confirm the sender is verified in Resend. Submissions include all answers, consent wording/version, typed signature, submission time and reference.
+
+No health answers are stored in browser storage, URLs or a public submissions page. The admin email is the submitted record; protect and retain it using the clinic's record-handling procedures. The website reports success only when the email provider accepts the submission, and keeps inputs available if delivery fails. Repeated attempts with the same reference and unchanged answers use the provider's idempotency key to avoid duplicate emails.

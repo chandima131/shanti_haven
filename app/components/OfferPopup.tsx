@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 // Resets on a full page load, but survives navigation between Next.js routes.
@@ -72,7 +73,7 @@ export default function OfferPopup() {
             <div><dt>Sleep and Unwind<small>Consultation + pressotherapy</small></dt><dd><del>£95</del><strong>£47.50</strong></dd></div>
             <div><dt>Stress and Release<small>Consultation + pressotherapy</small></dt><dd><del>£95</del><strong>£47.50</strong></dd></div>
           </dl>
-          <p className="offer-terms">Available during the advertised opening period. One introductory offer per person. Advance booking and suitability screening apply. Cannot be combined with another promotion. Full courses remain at standard package prices.</p>
+          <p className="offer-terms"><Link href="/terms-and-conditions"><strong>*T&amp;C apply</strong></Link><br/>Available during the advertised opening period. One introductory offer per person. Advance booking and suitability screening apply. Cannot be combined with another promotion. Full courses remain at standard package prices.</p>
           <a className="offer-button" href="#booking" onClick={dismiss}>Book your opening offer <span aria-hidden="true">→</span></a>
         </div>
       </section>
