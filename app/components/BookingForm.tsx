@@ -1,32 +1,9 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { appointmentDate, appointmentSlots, BOOKING_NOTICE_MS, firstBookableDate, OPENING_HOURS_NOTE } from '../lib/opening-hours';
 
 type Status = { kind: 'idle' | 'loading' | 'success' | 'error'; message?: string };
-
-const THIRTY_MINUTES = 30 * 60 * 1000;
-const pad = (value: number) => String(value).padStart(2, '0');
-
-function localDate(date: Date) {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-const appointmentTimes = Array.from({ length: 17 }, (_, index) => {
-  const totalMinutes = 10 * 60 + index * 30;
-  return `${pad(Math.floor(totalMinutes / 60))}:${pad(totalMinutes % 60)}`;
-});
-
-function firstBookableTime(now: number) {
-  const next = new Date(Math.ceil((now + THIRTY_MINUTES) / THIRTY_MINUTES) * THIRTY_MINUTES);
-
-  if (next.getHours() < 10) next.setHours(10, 0, 0, 0);
-  if (next.getHours() > 18 || (next.getHours() === 18 && next.getMinutes() > 0)) {
-    next.setDate(next.getDate() + 1);
-    next.setHours(10, 0, 0, 0);
-  }
-
-  return next;
-}
 
 function displayTime(value: string) {
   const [hour, minute] = value.split(':').map(Number);
@@ -47,7 +24,7 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
   useEffect(() => {
     const updateClock = () => {
       const current = Date.now();
-      const nextDate = localDate(firstBookableTime(current));
+      const nextDate = firstBookableDate(current);
       setNow(current);
       setMinimumDate(nextDate);
       setSelectedDate((previous) => !previous || previous < nextDate ? nextDate : previous);
@@ -60,8 +37,8 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
 
   const availableTimes = useMemo(() => {
     if (!selectedDate || !now) return [];
-    const cutoff = now + THIRTY_MINUTES;
-    return appointmentTimes.filter((time) => new Date(`${selectedDate}T${time}:00`).getTime() >= cutoff);
+    const cutoff = now + BOOKING_NOTICE_MS;
+    return appointmentSlots(selectedDate).filter((time) => appointmentDate(selectedDate, time).getTime() >= cutoff);
   }, [now, selectedDate]);
 
   const activeTime = availableTimes.includes(selectedTime) ? selectedTime : (availableTimes[0] ?? '');
@@ -73,10 +50,11 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
     setStatus({ kind: 'loading', message: 'Reserving your consultation...' });
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
-    const localValue = `${String(data.appointmentDate || '')}T${String(data.appointmentSlot || '')}`;
+    const chosenDate = String(data.appointmentDate || '');
+    const chosenTime = String(data.appointmentSlot || '');
     delete data.appointmentDate;
     delete data.appointmentSlot;
-    data.appointmentTime = new Date(localValue).toISOString();
+    data.appointmentTime = appointmentDate(chosenDate, chosenTime).toISOString();
     data.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
     try {
@@ -100,7 +78,7 @@ export default function BookingForm({ defaultService = '' }: { defaultService?: 
     <div className="field-row booking-contact-row"><label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label><label>Mobile number<input name="mobile" type="tel" autoComplete="tel" inputMode="tel" required placeholder="e.g. 07940 123456" minLength={7} maxLength={25} /></label></div>
     <label>What would you like support with?<select name="service" defaultValue={defaultService} required><option value="" disabled>Select a service</option><option>Sleep consultation</option><option>Stress consultation</option><option>Pressotherapy enquiry</option></select></label>
     <div className="field-row"><label>Preferred date<input name="appointmentDate" type="date" min={minimumDate} value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required /></label><label>Preferred time<select name="appointmentSlot" value={activeTime} onChange={(event) => setSelectedTime(event.target.value)} required disabled={!availableTimes.length}>{availableTimes.length ? availableTimes.map((time) => <option key={time} value={time}>{displayTime(time)}</option>) : <option value="">No times available</option>}</select></label></div>
-    <p className="booking-time-note">Available daily from 10:00 AM to 6:00 PM in 30-minute intervals.</p>
+    <p className="booking-time-note">{OPENING_HOURS_NOTE}</p>
     <label>Anything else you would like us to know? <span className="optional">Optional</span><textarea name="notes" rows={4} placeholder="Share any questions, accessibility needs or context that may help us support you." maxLength={1500}/></label>
     <label className="consent"><input name="consent" value="yes" type="checkbox" required/><span>I agree that Shanti Haven may use these details to arrange and contact me about this appointment.</span></label>
     <button className="submit-button" type="submit" disabled={status.kind === 'loading'}>{status.kind === 'loading' ? 'Reserving...' : 'Confirm consultation'}<span>&rarr;</span></button>

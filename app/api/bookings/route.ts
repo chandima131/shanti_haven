@@ -1,5 +1,8 @@
 import type { RowDataPacket } from 'mysql2';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { ensureBookingsTable, getDb } from '@/db';
+import { appointmentSlots, BOOKING_NOTICE_MS, clinicDateTime, OPENING_HOURS_NOTE } from '../../lib/opening-hours';
 
 export const runtime = 'nodejs';
 
@@ -40,8 +43,14 @@ function londonParts(date: Date) {
   }).formatToParts(date).map((part) => [part.type, part.value]));
 }
 
-async function sendEmail(to: string, subject: string, html: string) {
+async function sendEmail(to: string, subject: string, html: string, includePressotherapyConsent = false) {
   if (!process.env.RESEND_API_KEY || !process.env.FROM_EMAIL) return false;
+
+  const attachments = includePressotherapyConsent ? [{
+    filename: 'Shanti_Haven_Pressotherapy_Consent_Form.docx',
+    content: (await readFile(path.join(process.cwd(), 'assets/forms/Shanti_Haven_Pressotherapy_Consent_Form.docx'))).toString('base64'),
+    content_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  }] : undefined;
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -49,7 +58,7 @@ async function sendEmail(to: string, subject: string, html: string) {
       Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ from: process.env.FROM_EMAIL, to: [to], subject, html }),
+    body: JSON.stringify({ from: process.env.FROM_EMAIL, to: [to], subject, html, attachments }),
   });
 
   if (!response.ok) {
@@ -81,15 +90,14 @@ export async function POST(request: Request) {
     if (!/^[+\d][\d\s()-]{6,24}$/.test(mobile)) {
       return Response.json({ message: 'Please enter a valid mobile number.' }, { status: 400 });
     }
-    if (appointment.getTime() < Date.now() + 30 * 60 * 1000) {
+    if (appointment.getTime() < Date.now() + BOOKING_NOTICE_MS) {
       return Response.json({ message: 'Please choose a time at least 30 minutes from now.' }, { status: 400 });
     }
 
     const parts = londonParts(appointment);
-    const hour = Number(parts.hour);
-    const minute = Number(parts.minute);
-    if ((minute !== 0 && minute !== 30) || hour < 10 || hour > 18 || (hour === 18 && minute > 0)) {
-      return Response.json({ message: 'Please choose a 30-minute time slot between 10:00 AM and 6:00 PM UK time.' }, { status: 400 });
+    const clinicAppointment = clinicDateTime(appointment);
+    if (!appointmentSlots(clinicAppointment.date).includes(clinicAppointment.time) || appointment.getUTCSeconds() !== 0 || appointment.getUTCMilliseconds() !== 0) {
+      return Response.json({ message: `Please choose an available 30-minute time slot. ${OPENING_HOURS_NOTE}` }, { status: 400 });
     }
 
     await ensureBookingsTable();
@@ -125,9 +133,14 @@ export async function POST(request: Request) {
     const clinicEmailHtml = `<div style="font-family:Arial,sans-serif;color:#173c33;line-height:1.6;max-width:640px"><h1 style="font-size:26px">New booking received</h1><p>A new appointment has been booked through the Shanti Haven website.</p><table style="width:100%;border-collapse:collapse">${rows}</table></div>`;
     const customerEmailHtml = `<div style="font-family:Arial,sans-serif;color:#173c33;line-height:1.6;max-width:640px"><h1 style="font-size:26px">Booking confirmation</h1><p>Hello ${escapeHtml(name)},</p><p>Thank you for booking with Shanti Haven Wellness Clinic. Your appointment details are below.</p><table style="width:100%;border-collapse:collapse"><tr><td style="padding:8px 12px 8px 0;font-weight:bold">Service</td><td>${escapeHtml(service)}</td></tr><tr><td style="padding:8px 12px 8px 0;font-weight:bold">Appointment</td><td>${escapeHtml(when)} (UK time)</td></tr><tr><td style="padding:8px 12px 8px 0;font-weight:bold">Location</td><td>Unit 110, Gainsborough House<br/>109 Portland Street<br/>Manchester<br/>M1 6DN</td></tr><tr><td style="padding:8px 12px 8px 0;font-weight:bold">Booking ID</td><td>${escapeHtml(id)}</td></tr></table><p>If you need to change your appointment, please call <a href="tel:+447940503546">07940 503546</a> or email <a href="mailto:info@shantihaven.co.uk">info@shantihaven.co.uk</a>.</p><p>We look forward to welcoming you.</p><p>Shanti Haven Wellness Clinic</p></div>`;
 
+    const includePressotherapyConsent = service === 'Pressotherapy enquiry';
+    const customerEmailWithConsent = includePressotherapyConsent
+      ? customerEmailHtml.replace('<p>We look forward to welcoming you.</p>', '<p><strong>Your Pressotherapy consent form is attached.</strong> Please read it before your appointment. Your practitioner will review the form with you and answer any questions before treatment.</p><p>We look forward to welcoming you.</p>')
+      : customerEmailHtml;
+
     const [clinicResult, customerResult] = await Promise.allSettled([
       sendEmail(clinicEmail, `New booking: ${service} - ${name}`, clinicEmailHtml),
-      sendEmail(email, 'Booking confirmation - Shanti Haven Wellness Clinic', customerEmailHtml),
+      sendEmail(email, 'Booking confirmation - Shanti Haven Wellness Clinic', customerEmailWithConsent, includePressotherapyConsent),
     ]);
     const notificationSent = clinicResult.status === 'fulfilled' && clinicResult.value;
     const customerConfirmationSent = customerResult.status === 'fulfilled' && customerResult.value;

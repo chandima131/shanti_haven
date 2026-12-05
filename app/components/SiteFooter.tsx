@@ -33,10 +33,11 @@ export default function SiteFooter() {
       </div>
       <div>
         <small>Hours</small>
-        <p>Monday—Sunday<br />10:00—18:00</p>
+        <p>Monday–Friday<br />10:00 AM–6:00 PM<br />Saturday–Sunday<br />11:00 AM–5:00 PM</p>
       </div>
       <div className="footer-bottom">
         <p>© <CurrentYear initialYear={year} /> Shanti Haven Ltd. All rights reserved.</p>
+        <p><Link href="/terms-and-conditions">Terms and Conditions</Link></p>
         <p>Powered by <a href="https://neuraxai.co.uk/" target="_blank" rel="noreferrer"><strong>NeuraxAI</strong></a></p>
       </div>
     </footer>

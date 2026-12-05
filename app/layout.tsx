@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import SiteFooter from './components/SiteFooter';
 
@@ -38,5 +39,25 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<SiteFooter /></body></html>;
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <SiteFooter />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-ZRH43PXZBF');
+          `}
+        </Script>
+        <Script
+          id="google-tag"
+          src="https://www.googletagmanager.com/gtag/js?id=G-ZRH43PXZBF"
+          strategy="afterInteractive"
+        />
+      </body>
+    </html>
+  );
 }

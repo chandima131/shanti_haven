@@ -50,7 +50,7 @@ export default function Home() {
           <h1>Find your calm.<br/><em>Restore your balance.</em></h1>
           <p className="hero-lead">A welcoming wellness space supporting better sleep, stress management and physical wellbeing through personalised consultations and treatments.</p>
           <div className="hero-actions"><a className="button primary" href="#booking">Book your appointment</a><a className="text-link" href="#services">Explore treatments <span>↗</span></a></div>
-          <div className="hero-trust"><span>7 days a week</span><span>10:00—18:00</span><span>In-clinic</span></div>
+          <div className="hero-trust"><span>Mon–Fri: 10am–6pm</span><span>Sat–Sun: 11am–5pm</span><span>In-clinic</span></div>
         </div>
       </section>
 
@@ -103,7 +103,7 @@ export default function Home() {
       </section>
 
       <section className="clinic-section" id="clinic">
-        <div className="clinic-copy"><p className="section-kicker">A haven in Manchester</p><h2>Quiet rooms.<br/><em>Warm welcomes.</em></h2><p>Our calm, private rooms are thoughtfully arranged so you can settle in and feel at ease from the moment you arrive.</p><div className="detail-list"><div><small>Find us</small><strong>Unit 110, Gainsborough House<br/>109 Portland Street<br/>Manchester<br/>M1 6DN</strong><a className="clinic-instagram" href="https://www.instagram.com/shanti_haven?igsi=OWdva3BxeHZjc2h6&utm_source=qr" target="_blank" rel="noreferrer">Follow on Instagram <span>@shanti_haven ↗</span></a></div><div><small>Opening hours</small><strong>Monday—Sunday<br/>10:00—18:00</strong></div></div></div>
+        <div className="clinic-copy"><p className="section-kicker">A haven in Manchester</p><h2>Quiet rooms.<br/><em>Warm welcomes.</em></h2><p>Our calm, private rooms are thoughtfully arranged so you can settle in and feel at ease from the moment you arrive.</p><div className="detail-list"><div><small>Find us</small><strong>Unit 110, Gainsborough House<br/>109 Portland Street<br/>Manchester<br/>M1 6DN</strong><a className="clinic-instagram" href="https://www.instagram.com/shanti_haven?igsi=OWdva3BxeHZjc2h6&utm_source=qr" target="_blank" rel="noreferrer">Follow on Instagram <span>@shanti_haven ↗</span></a></div><div><small>Opening hours</small><strong>Monday–Friday<br/>10:00 AM–6:00 PM<br/>Saturday–Sunday<br/>11:00 AM–5:00 PM</strong></div></div></div>
         <ClinicGallery />
         <div className="map-block">
           <div className="map-details"><p className="section-kicker">Plan your visit</p><h3>Find your way<br/>to Shanti Haven.</h3><a href="https://www.google.com/maps/search/?api=1&query=Unit%20110%2C%20Gainsborough%20House%2C%20109%20Portland%20Street%2C%20Manchester%2C%20M1%206DN" target="_blank" rel="noreferrer">Open in Google Maps <span>↗</span></a></div>

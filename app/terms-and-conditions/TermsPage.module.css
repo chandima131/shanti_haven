@@ -1,0 +1,52 @@
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 28px 88px;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.intro { max-width: 850px; }
+.homeLink { text-decoration: underline; text-underline-offset: 4px; }
+.kicker { margin: 40px 0 12px; color: var(--forest-2); font-weight: 700; }
+.intro h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin: 12px 0 24px; }
+.subtitle { font-size: 1.125rem; color: var(--muted); }
+.business { white-space: pre-line; }
+.effective { color: var(--muted); font-size: .9375rem; }
+.contents { padding: 28px; margin: 40px 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.contents h2 { font: 400 1.75rem/1.3 Georgia, serif; letter-spacing: normal; }
+.contents ol { columns: 2; column-gap: 48px; padding-left: 24px; margin-bottom: 0; }
+.contents li { break-inside: avoid; padding: 4px 0 4px 4px; }
+.contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.article { max-width: 850px; }
+.article section { padding: 30px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.article h2 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.3 Georgia, serif; letter-spacing: -.015em; margin: 0 0 22px; }
+.article h3 { font-size: 1.125rem; margin: 28px 0 12px; }
+.article p { margin: 0 0 16px; white-space: pre-line; }
+.article ul { list-style: disc; padding-left: 24px; margin: 0 0 20px; }
+.article li { margin-bottom: 8px; }
+.tableWrap { overflow-x: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 8px; }
+.tableWrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.tableWrap th, .tableWrap td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: pre-line; }
+.tableWrap thead { background: var(--forest); color: white; }
+.tableWrap tbody th { font-weight: 400; }
+.tableWrap tbody tr:last-child > * { border-bottom: 0; }
+.tableWrap td { white-space: nowrap; }
+.page a:focus-visible, .tableWrap:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .page { padding: 36px 20px 60px; }
+  .contents { padding: 22px; }
+  .contents ol { columns: 1; }
+  .tableWrap th, .tableWrap td { padding: 10px 12px; }
+}
+
+@media print {
+  .page { max-width: none; padding: 0; color: black; }
+  .homeLink, .contents { display: none; }
+  .article { max-width: none; }
+  .tableWrap { overflow: visible; }
+  .article h2, .article h3 { break-after: avoid; }
+  .tableWrap tr { break-inside: avoid; }
+}

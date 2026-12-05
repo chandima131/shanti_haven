@@ -36,7 +36,10 @@ Do not upload or commit `.env` files. GoDaddy supplies `PORT` automatically.
 2. Open the preview URL and submit a test booking.
 3. Confirm the booking appears in the GoDaddy database.
 4. Confirm the customer receives a confirmation and `info@shantihaven.co.uk` receives the new-booking notification.
+   For a Pressotherapy booking, confirm the customer email includes `Shanti_Haven_Pressotherapy_Consent_Form.docx` and the note asking them to read it before their appointment. Sleep and stress consultation confirmations should have no attachment.
 5. Check **Runtime Logs** if either step fails.
 6. In **Settings**, connect `shantihaven.co.uk`, then select **Publish Now**.
 
 The bookings table is created automatically on the first valid booking. The same schema is also available in `db/mysql-schema.sql` for manual database setup.
+
+Keep `assets/forms/Shanti_Haven_Pressotherapy_Consent_Form.docx` in deployment uploads. This is the original consent form attached to Pressotherapy customer confirmation emails; replace that file to update the form for future emails.
